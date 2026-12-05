@@ -1,18 +1,12 @@
-; ==============================================================================
-; File    : camera.inc
 ; Purpose : Camera scrolling and tile lookup helpers  [Modules 3, 6]
 ; Note    : included by main.asm (single .COM segment, no separate linking)
-; ==============================================================================
-; ==============================================================================
+
 ; CAMERA & MAP HELPERS (Modules 3 & 6)
-; ==============================================================================
-; ------------------------------------------------------------------------------
 ; Name: UpdateCamera
 ; Purpose: Scrolls the camera to keep Mario at x=160 on screen, clamped to the
 ;          level (0..640) and never scrolling back; also keeps Mario inside
 ;          the left wall
 ; Inputs: mario_x, camera_x | Outputs: camera_x, mario_x | Registers Changed: None
-; ------------------------------------------------------------------------------
 UpdateCamera:
     push ax
     mov ax, [mario_x + 1]
@@ -32,13 +26,11 @@ UpdateCamera:
     pop ax
     ret
 
-; ------------------------------------------------------------------------------
 ; Name: GetTileAtPixel
 ; Purpose: Returns tile code and working_map index at world pixel (px, py)
 ; Inputs: [bp+6]=px, [bp+4]=py
 ; Outputs: AL = tile_code, SI = map_index
 ; Registers Changed: AL, SI
-; ------------------------------------------------------------------------------
 GetTileAtPixel:
     push bp
     mov bp, sp
@@ -104,14 +96,11 @@ GetTileAtPixel:
     pop bx
     pop bp
     ret 4
-
-; ------------------------------------------------------------------------------
-; ------------------------------------------------------------------------------
 ; Name: IsSolidTile
 ; Purpose: Tells whether a tile code is solid (every code from T_GROUND to
 ;          T_STAIR: ground, bricks, ? blocks, used blocks, pipes, stairs)
 ; Inputs: [bp+4] = tile code | Outputs: AL = 1 solid, 0 not solid | Registers Changed: AL
-; ------------------------------------------------------------------------------
+
 IsSolidTile:
     push bp
     mov bp, sp
